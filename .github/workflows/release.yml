@@ -31,8 +31,6 @@ jobs:
           agvtool new-version -all $(git rev-parse HEAD)
           sed -i '' -E "s/(\t*MARKETING_VERSION *= *)[^ ;]+(;)/\1${{ github.event.inputs.version }}\2/" ./Feather.xcodeproj/project.pbxproj
           make
-          mkdir upload
-          mv packages/* upload/
 
       - name: Create Release
         uses: softprops/action-gh-release@v3.0.3
