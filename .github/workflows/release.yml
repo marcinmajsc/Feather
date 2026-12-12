@@ -10,6 +10,9 @@ on:
         description: "Version to release"
         required: true
 
+env:
+  VERSION: ${{ github.ref_name }}
+
 jobs:
   build:
     runs-on: xcode-27
@@ -36,10 +39,11 @@ jobs:
         with:
           name: Feather v${{ github.event.inputs.version }}
           tag_name: v${{ github.event.inputs.version }}
+          prerelease: false
+          draft: true
           files: |
-            upload/*
+            packages/*
           generate_release_notes: true
           fail_on_unmatched_files: true
-          draft: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
